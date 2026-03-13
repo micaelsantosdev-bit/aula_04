@@ -68,3 +68,13 @@ public class Tarefa {
         this.dataCriacao = dataCriacao;
     }
 }
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+
+public interface TarefaRepository extends JpaRepository<Tarefa, Long> {
+
+    List<Tarefa> findByConcluidaFalse();
+
+    List<Tarefa> findByConcluidaTrue();
+}
